@@ -40,6 +40,17 @@ class LinkedList:
         else:
             print(f"Tocando: {self.tocando.titulo} - {self.tocando.artista}")
 
+    def buscar(self, palavra):
+        atual = self.inicio
+        encontrou = False
+        termo = palavra.lower()
+        while atual is not None:
+            if termo in atual.titulo.lower() or termo in atual.artista.lower():
+                print(f"{atual.titulo} - {atual.artista}")
+                encontrou = True
+            atual = atual.proximo
+        if not encontrou:
+            print("Nenhuma música encontrada com essa palavra.")
 
 playlist = LinkedList()
 
@@ -47,7 +58,8 @@ while True:
     print("\n1 - Adicionar música")
     print("2 - Mostrar playlist")
     print("3 - Tocar próxima")
-    print("4 - Sair")
+    print("4 - Buscar música")
+    print("5 - Sair")
     opcao = input("Escolha: ")
 
     if opcao == "1":
@@ -59,4 +71,7 @@ while True:
     elif opcao == "3":
         playlist.tocar_proxima()
     elif opcao == "4":
+        palavra = input("Digite a palavra a ser buscada: ")
+        playlist.buscar(palavra)
+    elif opcao == "5":
         break
