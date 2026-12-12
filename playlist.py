@@ -52,6 +52,32 @@ class LinkedList:
         if not encontrou:
             print("Nenhuma música encontrada com essa palavra.")
 
+    def remover(self, titulo):
+        if self.inicio is None:
+            print("Playlist Vazia.")
+            return
+        if self.inicio.titulo.lower() == titulo.lower():
+            self.inicio =  self.inicio.proximo
+            print("Música removida.")
+            return
+
+        anterior = self.inicio
+        atual = self.inicio.proximo
+
+
+        while atual is not None:
+            if atual.titulo.lower() == titulo.lower():
+                anterior.proximo = atual.proximo
+                print("musica removida")
+                return
+            
+            anterior = atual
+            atual = atual.proximo
+
+        print("Música não encontrada.")
+
+
+
 playlist = LinkedList()
 
 while True:
@@ -59,7 +85,8 @@ while True:
     print("2 - Mostrar playlist")
     print("3 - Tocar próxima")
     print("4 - Buscar música")
-    print("5 - Sair")
+    print("5 - Remover música")
+    print("6 - Sair")
     opcao = input("Escolha: ")
 
     if opcao == "1":
@@ -74,6 +101,9 @@ while True:
         palavra = input("Digite a palavra a ser buscada: ")
         playlist.buscar(palavra)
     elif opcao == "5":
+        titulo = input("Digite o título da música a ser removida: ")
+        playlist.remover(titulo)
+    elif opcao == "6":
         break
     else:
         print("Opção inválida, tente novamente.")

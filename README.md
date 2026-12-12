@@ -9,6 +9,7 @@ Uma playlist de músicas em Python, feita no terminal, usando uma Linked List (l
 - Tocar a próxima música, uma por uma
 - Menu no terminal para escolher o que fazer
 - Buscar música por título ou artista
+- Remover música pelo título
 
 ## Como rodar
 
@@ -27,7 +28,9 @@ Depois é só escolher uma opção no menu:
 
 4 - Buscar música
 
-5 - Sair
+5 - Remover música
+
+6 - Sair
 ```
 
 ## Por que Linked List?
