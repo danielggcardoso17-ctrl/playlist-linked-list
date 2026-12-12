@@ -75,3 +75,5 @@ while True:
         playlist.buscar(palavra)
     elif opcao == "5":
         break
+    else:
+        print("Opção inválida, tente novamente.")
