@@ -10,6 +10,7 @@ Uma playlist de músicas em Python, feita no terminal, usando uma Linked List (l
 - Menu no terminal para escolher o que fazer
 - Buscar música por título ou artista
 - Remover música pelo título
+- Salvar as músicas em `playlist.json` e carregar ao abrir o programa
 
 ## Como rodar
 
@@ -69,6 +70,9 @@ Cada música é um nó, que guarda o título, o artista e o endereço da próxim
 - Como adicionar no fim de uma Linked List
 - Como andar pela lista para mostrar e tocar as músicas
 - A diferença prática entre Array e Linked List
+- Como salvar e carregar dados em JSON com `json.dump` e `json.load`
+- Como tratar arquivo que ainda não existe com `try` / `except`
+- Como usar `.gitignore` para deixar arquivo gerado fora do GitHub
 
 Projeto feito durante o curso "Learn Data Structures and Algorithms Visually", do freeCodeCamp, com o Sumit Saha.
 
