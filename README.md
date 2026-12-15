@@ -33,6 +33,28 @@ Depois é só escolher uma opção no menu:
 6 - Sair
 ```
 
+## Salvamento em JSON
+
+As músicas ficam salvas no arquivo `playlist.json` e são carregadas automaticamente quando o programa abre, então a playlist não se perde ao sair.
+
+- Ao adicionar ou remover uma música, a playlist é salva no arquivo.
+- Ao abrir o programa, as músicas salvas são carregadas de volta, na mesma ordem.
+- Se o arquivo ainda não existir, como na primeira vez que o programa roda, a playlist começa vazia, sem erro.
+
+O arquivo guarda uma lista de músicas, cada uma com título e artista:
+
+```json
+[
+    {
+        "titulo": "Imagine",
+        "artista": "John Lennon"
+    },
+    {
+        "titulo": "Black",
+        "artista": "Pearl Jam"
+    }
+]
+
 ## Por que Linked List?
 
 Cada música é um nó, que guarda o título, o artista e o endereço da próxima música. É como uma caça ao tesouro: cada nó aponta para o próximo.

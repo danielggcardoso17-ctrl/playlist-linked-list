@@ -1,6 +1,9 @@
 # Playlist de músicas usando Linked List
 # Cada música é um nó, ligado à próxima música
 
+import json
+
+
 class No:
     def __init__(self, titulo, artista):
         self.titulo = titulo
@@ -76,9 +79,29 @@ class LinkedList:
 
         print("Música não encontrada.")
 
-
+    def salvar_playlist(self):
+        musicas = []
+        atual = self.inicio
+        while atual:
+            musicas.append({
+                "titulo": atual.titulo,
+                "artista": atual.artista
+            })
+            atual = atual.proximo
+        with open("playlist.json", "w") as f:
+            json.dump(musicas, f, ensure_ascii=False, indent=4)
+            
+    def carregar_playlist(self):
+        try:
+            with open("playlist.json", "r") as f:
+                musicas = json.load(f)
+                for musica in musicas:
+                    self.adicionar_no_fim(musica["titulo"], musica["artista"])
+        except FileNotFoundError:
+            pass
 
 playlist = LinkedList()
+playlist.carregar_playlist()
 
 while True:
     print("\n1 - Adicionar música")
@@ -93,6 +116,7 @@ while True:
         titulo = input("Título: ")
         artista = input("Artista: ")
         playlist.adicionar_no_fim(titulo, artista)
+        playlist.salvar_playlist()
     elif opcao == "2":
         playlist.mostrar()
     elif opcao == "3":
@@ -103,6 +127,7 @@ while True:
     elif opcao == "5":
         titulo = input("Digite o título da música a ser removida: ")
         playlist.remover(titulo)
+        playlist.salvar_playlist()
     elif opcao == "6":
         break
     else:
